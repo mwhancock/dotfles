@@ -274,21 +274,36 @@ vim.api.nvim_create_autocmd("VimEnter", {
   callback = bind_sidebar_toggle,
 })
 
--- 4. Re-apply Noctalia theme on SIGUSR1 (triggered when Noctalia changes theme)
-if _G.__noctalia_signal then
-  _G.__noctalia_signal:stop()
-  _G.__noctalia_signal:close()
+-- 4. Follow the Omarchy desktop theme. `omarchy theme set` bumps
+--    ~/.local/state/omarchy/current/theme.generation, and
+--    colors/gruvbox-material.lua re-reads that theme's colors.toml every time it
+--    is sourced, so re-running the colourscheme retints the editor.
+local omarchy_generation = nil
+
+local function reload_omarchy_theme()
+  local genfile = vim.fn.expand("~/.local/state/omarchy/current/theme.generation")
+  local generation = vim.fn.filereadable(genfile) == 1 and vim.fn.readfile(genfile)[1] or nil
+  if generation == omarchy_generation then
+    return
+  end
+  omarchy_generation = generation
+  pcall(vim.cmd.colorscheme, "gruvbox-material")
 end
+
+vim.api.nvim_create_autocmd({ "VimEnter", "FocusGained" }, {
+  group = augroup("omarchy_theme"),
+  desc = "Re-apply the gruvbox-material colourscheme after the desktop theme changes",
+  callback = reload_omarchy_theme,
+})
+
+-- Some theme engines signal running editors with SIGUSR1 (Noctalia's neovim
+-- template does `pkill -SIGUSR1 nvim`). Keep a handler so that signal reloads
+-- the theme instead of taking the default action and terminating Neovim.
 local signal = vim.uv.new_signal()
-_G.__noctalia_signal = signal
 signal:start(
   "sigusr1",
   vim.schedule_wrap(function()
-    package.loaded["matugen"] = nil
-    local ok, matugen = pcall(require, "matugen")
-    if ok and matugen.setup then
-      matugen.setup()
-    end
-    pcall(vim.cmd.colorscheme, "noctalia")
+    omarchy_generation = nil
+    reload_omarchy_theme()
   end)
 )

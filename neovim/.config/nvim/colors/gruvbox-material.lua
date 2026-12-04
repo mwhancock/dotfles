@@ -1,55 +1,111 @@
--- Noctalia colorscheme for Neovim (matches Ghostty & Noctalia theme with transparency)
+-- Gruvbox-material colourscheme for Neovim.
+--
+-- The *arrangement* is gruvbox-material (functions green, operators orange,
+-- strings aqua, constants/numbers purple, types yellow, ...). The base palette
+-- is read from the active Omarchy theme's colors.toml, so the editor follows
+-- `omarchy theme set` instead of a hard-coded palette. With Omarchy on its
+-- Gruvbox theme this is gruvbox-material dark.
+--
+-- Reloaded on theme change by lua/config/autocmds.lua (which re-runs
+-- `:colorscheme gruvbox-material` when theme.generation changes), so this file
+-- re-reads colors.toml every time it is sourced.
 vim.cmd("highlight clear")
 if vim.fn.exists("syntax_on") == 1 then
   vim.cmd("syntax reset")
 end
 
-vim.g.colors_name = "noctalia"
+vim.g.colors_name = "gruvbox-material"
 vim.o.termguicolors = true
 
-local ok_matugen, matugen = pcall(require, "matugen")
-if ok_matugen and matugen.setup then
-  matugen.setup()
-else
-  local ok_b16, b16 = pcall(require, "base16-colorscheme")
-  if ok_b16 then
-    b16.setup({
-      base00 = "#32302f",
-      base01 = "#3c3836",
-      base02 = "#474240",
-      base03 = "#7f7873",
-      base04 = "#d4be98",
-      base05 = "#ddc7a1",
-      base06 = "#ddc7a1",
-      base07 = "#ebdbb2",
-      base08 = "#ea6962",
-      base09 = "#89b482",
-      base0A = "#e78a4e",
-      base0B = "#a9b665",
-      base0C = "#7daea3",
-      base0D = "#7daea3",
-      base0E = "#d3869b",
-      base0F = "#d8a657",
-    })
+-- Palette from the active Omarchy theme. Fallbacks are gruvbox-material dark so
+-- the scheme still works if colors.toml is missing a key (or missing entirely).
+local fallback = {
+  background = "#282828",
+  dark_background = "#1e1e1e",
+  darker_background = "#161616",
+  lighter_background = "#3c3836",
+  foreground = "#d4be98",
+  dark_foreground = "#7c6f64",
+  light_foreground = "#bdae93",
+  bright_foreground = "#d4be98",
+  muted = "#665c54",
+  selection = "#504945",
+  accent = "#7daea3",
+  red = "#ea6962",
+  orange = "#e1875c",
+  yellow = "#d8a657",
+  green = "#a9b665",
+  cyan = "#89b482",
+  blue = "#7daea3",
+  magenta = "#d3869b",
+  brown = "#70432e",
+}
+
+local palette = {}
+do
+  local path = vim.fn.expand("~/.local/state/omarchy/current/theme/colors.toml")
+  local ok, lines = pcall(vim.fn.readfile, path)
+  if ok and type(lines) == "table" then
+    for _, line in ipairs(lines) do
+      local key, value = line:match('^%s*([%w_]+)%s*=%s*"#(%x%x%x%x%x%x)"')
+      if key then
+        palette[key] = "#" .. value:lower()
+      end
+    end
   end
 end
 
--- Custom UI Highlights for LazyVim integration & Ghostty transparency
+local function p(key)
+  return palette[key] or fallback[key]
+end
+
+local function blend(a, b, t)
+  local ra, ga, ba = tonumber(a:sub(2, 3), 16), tonumber(a:sub(4, 5), 16), tonumber(a:sub(6, 7), 16)
+  local rb, gb, bb = tonumber(b:sub(2, 3), 16), tonumber(b:sub(4, 5), 16), tonumber(b:sub(6, 7), 16)
+  local function mix(x, y)
+    return math.floor(x + (y - x) * t)
+  end
+  return string.format("#%02x%02x%02x", mix(ra, rb), mix(ga, gb), mix(ba, bb))
+end
+
+local ok_b16, b16 = pcall(require, "base16-colorscheme")
+if ok_b16 then
+  b16.setup({
+    base00 = p("background"),
+    base01 = p("lighter_background"),
+    base02 = p("selection"),
+    base03 = p("dark_foreground"),
+    base04 = p("light_foreground"),
+    base05 = p("foreground"),
+    base06 = p("foreground"),
+    base07 = p("bright_foreground"),
+    base08 = p("red"),
+    base09 = p("cyan"),
+    base0A = p("orange"),
+    base0B = p("green"),
+    base0C = p("blue"),
+    base0D = p("blue"),
+    base0E = p("magenta"),
+    base0F = p("yellow"),
+  })
+end
+
 local hl = function(group, opts)
   vim.api.nvim_set_hl(0, group, opts)
 end
 
-local bg1 = "#3c3836"
-local bg2 = "#474240"
-local fg0 = "#ddc7a1"
-local fg_dim = "#7f7873"
-local green = "#a9b665"
-local orange = "#e78a4e"
-local red = "#ea6962"
-local blue = "#7daea3"
-local aqua = "#89b482"
-local yellow = "#d8a657"
-local purple = "#d3869b"
+local bg1 = p("lighter_background")
+local bg2 = p("selection")
+local fg0 = p("foreground")
+local fg_dim = p("dark_foreground")
+local green = p("green")
+local orange = p("orange")
+local red = p("red")
+local blue = p("blue")
+local aqua = p("cyan")
+local yellow = p("yellow")
+local purple = p("magenta")
+local cursorline = blend(p("background"), bg1, 0.5)
 
 -- Core Neovim UI: transparent backgrounds to preserve Ghostty opacity & blur
 hl("Normal", { fg = fg0, bg = "NONE" })
@@ -59,7 +115,7 @@ hl("FoldColumn", { fg = fg_dim, bg = "NONE" })
 hl("LineNr", { fg = fg_dim, bg = "NONE" })
 hl("CursorLineNr", { fg = yellow, bg = "NONE", bold = true })
 hl("EndOfBuffer", { fg = "NONE", bg = "NONE" })
-hl("CursorLine", { bg = "#383533" })
+hl("CursorLine", { bg = cursorline })
 hl("Visual", { bg = bg2 })
 hl("NormalFloat", { fg = fg0, bg = "NONE" })
 hl("FloatBorder", { fg = fg_dim, bg = "NONE" })
@@ -101,7 +157,7 @@ hl("NeominimapCurrentLine", { bg = bg2 })
 hl("NeominimapBorder", { fg = fg_dim })
 
 -- ============================================================================
--- Complete Syntax & Treesitter Highlighting (Noctalia / Gruvbox-Material Palette)
+-- Syntax & Treesitter highlighting (gruvbox-material arrangement)
 -- ============================================================================
 
 -- Comments
@@ -109,7 +165,7 @@ hl("Comment", { fg = fg_dim, italic = true })
 hl("@comment", { link = "Comment" })
 hl("@comment.documentation", { fg = fg_dim, italic = true })
 
--- Keywords & Control flow
+-- Keywords & control flow
 hl("Keyword", { fg = red })
 hl("@keyword", { fg = red })
 hl("@keyword.coroutine", { fg = red })
@@ -160,7 +216,7 @@ hl("@number.float", { fg = purple })
 hl("Boolean", { fg = purple })
 hl("@boolean", { fg = purple })
 
--- Strings & Characters
+-- Strings & characters
 hl("String", { fg = aqua })
 hl("@string", { fg = aqua })
 hl("@string.escape", { fg = orange })
@@ -176,7 +232,7 @@ hl("Include", { fg = purple })
 hl("Define", { fg = purple })
 hl("Macro", { fg = purple })
 
--- Operators & Punctuation
+-- Operators & punctuation
 hl("Operator", { fg = orange })
 hl("@operator", { fg = orange })
 hl("@punctuation.delimiter", { fg = fg_dim })
@@ -184,7 +240,7 @@ hl("@punctuation.bracket", { fg = fg0 })
 hl("@punctuation.special", { fg = orange })
 
 -- ============================================================================
--- LSP Semantic Token Bindings
+-- LSP semantic token bindings
 -- ============================================================================
 hl("@lsp.type.class", { link = "@type" })
 hl("@lsp.type.struct", { link = "@type" })
@@ -201,7 +257,8 @@ hl("@lsp.type.parameter", { link = "@variable.parameter" })
 hl("@lsp.type.namespace", { fg = blue })
 hl("@lsp.type.modifier", { link = "@keyword.modifier" })
 
--- Clear LSP comment token so inactive #ifdef code doesn't get grayed out into an unreadable monochrome blob
+-- Clear LSP comment token so inactive #ifdef code doesn't get grayed out into
+-- an unreadable monochrome blob
 hl("@lsp.type.comment", {})
 hl("@lsp.type.comment.c", {})
 hl("@lsp.type.comment.cpp", {})

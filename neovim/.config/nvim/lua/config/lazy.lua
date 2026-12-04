@@ -40,8 +40,11 @@ if not vim.env.PATH:find(local_bin, 1, true) then
 end
 vim.env.PUPPETEER_EXECUTABLE_PATH = vim.env.PUPPETEER_EXECUTABLE_PATH or (vim.fn.expand("$HOME") .. "/.local/bin/chrome-headless-shell")
 
-require("lazy").setup({
-  spec = {
+-- Colours come from colors/gruvbox-material.lua, which reads the active Omarchy
+-- theme's colors.toml. Omarchy's own staged neovim.lua is deliberately not
+-- loaded: we keep the gruvbox-material arrangement rather than whichever stock
+-- colourscheme each theme ships.
+local spec = {
     -- LazyVim core
     { "LazyVim/LazyVim", import = "lazyvim.plugins" },
     -- Language extras
@@ -65,12 +68,15 @@ require("lazy").setup({
     { import = "lazyvim.plugins.extras.ui.mini-indentscope" },
     -- Custom user plugins
     { import = "plugins" },
-  },
+}
+
+require("lazy").setup({
+  spec = spec,
   defaults = {
     lazy = false,
     version = false,
   },
-  install = { colorscheme = { "noctalia", "habamax" } },
+  install = { colorscheme = { "gruvbox-material", "habamax" } },
   -- image.nvim ships a rockspec, so lazy.nvim tries to build the optional
   -- `magick` luarock via hererocks -- which fails on NixOS (no system luarocks).
   -- Only :ImageInfo needs that rock; disable rocks support globally.

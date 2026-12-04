@@ -1,10 +1,14 @@
 return {
+  -- The colourscheme itself (colors/gruvbox-material.lua) reads the active
+  -- Omarchy theme's colors.toml and lays it out gruvbox-material style. base16
+  -- gives it a base palette; the colourscheme overrides the groups it cares
+  -- about. See lua/config/lazy.lua.
   {
     "RRethy/base16-nvim",
     lazy = false,
     priority = 1000,
     config = function()
-      pcall(vim.cmd.colorscheme, "noctalia")
+      pcall(vim.cmd.colorscheme, "gruvbox-material")
     end,
   },
 
@@ -47,7 +51,7 @@ return {
   {
     "LazyVim/LazyVim",
     opts = {
-      colorscheme = "noctalia",
+      colorscheme = "gruvbox-material",
       news = {
         lazyvim = false,
         neovim = false,

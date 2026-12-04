@@ -1,10 +1,10 @@
-config_version = 16
+config_version = 20
 
 [bar.default]
 background_opacity = 0.84999998100101948
 center = [ "clock", "date", "media" ]
 color = "primary"
-end = [ "tray", "notifications", "clipboard", "network", "bluetooth", "bar", "widget", "group:g3" ]
+end = [ "tray", "notifications", "clipboard", "network", "bluetooth", "bar", "group:g3" ]
 margin_edge = 10
 margin_ends = 17
 radius = 0
@@ -84,6 +84,7 @@ widget_order = [ "lockscreen-login-box@DP-2", "lockscreen-login-box@DP-3", "lock
         show_keyboard_layout = true
         show_login_button = true
         show_media = true
+        show_media_controls = true
         show_password_reveal = true
         show_session_buttons = true
         show_unlock_hint = true
@@ -112,6 +113,7 @@ widget_order = [ "lockscreen-login-box@DP-2", "lockscreen-login-box@DP-3", "lock
         show_keyboard_layout = true
         show_login_button = true
         show_media = true
+        show_media_controls = true
         show_password_reveal = true
         show_session_buttons = true
         show_unlock_hint = true
@@ -140,10 +142,15 @@ widget_order = [ "lockscreen-login-box@DP-2", "lockscreen-login-box@DP-3", "lock
         show_keyboard_layout = true
         show_login_button = true
         show_media = true
+        show_media_controls = true
         show_password_reveal = true
         show_session_buttons = true
         show_unlock_hint = true
         show_weather = true
+
+[plugin_settings."mark/openrouter-ollama"]
+color_ok = "on_secondary_container"
+panel_placement = "floating"
 
 [plugin_settings."weinguyen/opencode-companion"]
 show_reasoning = true
@@ -157,8 +164,24 @@ enabled = [
     "mindnbytes/nix-status",
     "fel/podcasts",
     "raycursive/niri-displays",
-    "zumik3-del/opencode-go-usage"
+    "zumik3-del/opencode-go-usage",
+    "mark/openrouter-ollama"
 ]
+
+    [[plugins.source]]
+    kind = "git"
+    location = "https://github.com/noctalia-dev/official-plugins"
+    name = "official"
+
+    [[plugins.source]]
+    kind = "git"
+    location = "https://github.com/noctalia-dev/community-plugins"
+    name = "community"
+
+    [[plugins.source]]
+    kind = "path"
+    location = "/home/mark/dotfiles/noctalia/.config/noctalia/plugins-local"
+    name = "local"
 
 [shell]
 font_family = "Inter"
@@ -224,7 +247,6 @@ source = "wallpaper"
         "ungoogled-chromium",
         "discord",
         "micro",
-        "neovim",
         "zed",
         "heroiclauncher",
         "steam",
@@ -250,8 +272,7 @@ directory = "/home/mark/Pictures/wallpaper"
     path = "/home/mark/Pictures/wallpaper/1-the-backwater.jpg"
 
 [widget.bar]
-enabled = false
-type = "zumik3-del/opencode-go-usage:bar"
+type = "mark/openrouter-ollama:bar"
 
 [widget.battery]
 display_mode = "graphic"
@@ -272,9 +293,6 @@ hide_when_no_unread = true
 
 [widget.tray]
 drawer = true
-
-[widget.widget]
-type = "weinguyen/opencode-companion:widget"
 
 [widget.workspaces]
 capsule_fill = "on_tertiary"

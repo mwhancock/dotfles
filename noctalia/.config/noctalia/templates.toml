@@ -28,7 +28,6 @@ community_ids = [
     "heroiclauncher",
     "lazygit",
     "micro",
-    "neovim",
     "spicetify",
     "steam",
     "tmux",
