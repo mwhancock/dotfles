@@ -402,6 +402,21 @@ window-rule {
     }
 }
 
+// Zed: keep the background blur even when the window is not focused.
+//
+// Ghostty and some other apps ask for blur themselves through Wayland's
+// ext-background-effect protocol (Ghostty does, via `background-blur = true`),
+// so they keep a blurred backdrop when unfocused. Zed does not request it, and
+// the rule above only matches is-active=true, so out-of-focus Zed showed the
+// wallpaper unblurred. This gives it the same always-blurred backdrop without
+// changing the active/inactive distinction for other windows.
+window-rule {
+    match app-id=r#"^dev\.zed\.Zed$"#
+    background-effect {
+        blur true
+    }
+}
+
 // Work around WezTerm's initial configure bug
 // by setting an empty default-column-width.
 window-rule {
@@ -560,7 +575,7 @@ binds {
     Mod+Return hotkey-overlay-title="Open a Terminal: ghostty" { spawn "ghostty" "-e" "fish"; }
     Mod+Space hotkey-overlay-title="Run an Application: Noctalia Launcher" { spawn-sh "noctalia msg panel-toggle launcher"; }
     Mod+D hotkey-overlay-title="Run an Application: Noctalia Launcher" { spawn-sh "noctalia msg panel-toggle launcher"; }
-    Mod+B hotkey-overlay-title="Launch Web Browser: Firefox" { spawn "firefox"; }
+    Mod+B hotkey-overlay-title="Launch Web Browser: Zen" { spawn "zen-beta"; }
     Mod+E hotkey-overlay-title="File Manager: Yazi" { spawn "ghostty" "-e" "yazi"; }
     Mod+Shift+C hotkey-overlay-title="Formatting Cheatsheet" { spawn "/home/mark/.local/bin/cheatsheet-float"; }
     Mod+Slash hotkey-overlay-title="Keybindings Cheatsheet" { spawn "/home/mark/.local/bin/keybinds-float"; }
