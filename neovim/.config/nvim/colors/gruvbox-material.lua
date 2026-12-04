@@ -41,15 +41,23 @@ local fallback = {
   brown = "#70432e",
 }
 
+-- The terminal's colours come from hyprchroma's captured palette. Read that
+-- first so the editor and the terminal share one palette, then fall back to the
+-- active Omarchy theme's colors.toml.
 local palette = {}
 do
-  local path = vim.fn.expand("~/.local/state/omarchy/current/theme/colors.toml")
-  local ok, lines = pcall(vim.fn.readfile, path)
-  if ok and type(lines) == "table" then
-    for _, line in ipairs(lines) do
-      local key, value = line:match('^%s*([%w_]+)%s*=%s*"#(%x%x%x%x%x%x)"')
-      if key then
-        palette[key] = "#" .. value:lower()
+  local sources = {
+    vim.fn.expand("~/.config/hyprchroma/palette.toml"),
+    vim.fn.expand("~/.local/state/omarchy/current/theme/colors.toml"),
+  }
+  for _, path in ipairs(sources) do
+    local ok, lines = pcall(vim.fn.readfile, path)
+    if ok and type(lines) == "table" then
+      for _, line in ipairs(lines) do
+        local key, value = line:match('^%s*([%w_]+)%s*=%s*"#(%x%x%x%x%x%x)"')
+        if key and not palette[key] then
+          palette[key] = "#" .. value:lower()
+        end
       end
     end
   end
@@ -155,6 +163,18 @@ hl("DiagnosticHint", { fg = aqua })
 -- Minimap
 hl("NeominimapCurrentLine", { bg = bg2 })
 hl("NeominimapBorder", { fg = fg_dim })
+
+-- Tab / status / win bars: near-black so they match the terminal background
+-- rather than the lighter greys base16 uses for base01/base02.
+local bar_bg = p("background")
+local bar_bg_active = blend(p("background"), p("lighter_background"), 0.35)
+hl("TabLine", { fg = fg_dim, bg = bar_bg })
+hl("TabLineFill", { fg = fg_dim, bg = bar_bg })
+hl("TabLineSel", { fg = fg0, bg = bar_bg_active, bold = true })
+hl("StatusLine", { fg = fg0, bg = bar_bg_active })
+hl("StatusLineNC", { fg = fg_dim, bg = bar_bg })
+hl("WinBar", { fg = fg0, bg = bar_bg })
+hl("WinBarNC", { fg = fg_dim, bg = bar_bg })
 
 -- ============================================================================
 -- Syntax & Treesitter highlighting (gruvbox-material arrangement)
