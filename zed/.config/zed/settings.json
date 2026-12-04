@@ -1,0 +1,151 @@
+// Zed settings
+//
+// For information on how to configure Zed, see the Zed
+// documentation: https://zed.dev/docs/configuring-zed
+//
+// To see all of Zed's default settings without changing your
+// custom settings, run `zed: open default settings` from the
+// command palette (cmd-shift-p / ctrl-shift-p)
+{
+  "preview_tabs": {
+    "enable_preview_file_from_code_navigation": false,
+    "enable_preview_from_multibuffer": false,
+    "enable_preview_from_project_panel": false,
+    "enabled": false
+  },
+  "window_decorations": "client",
+  "agent": {
+    "default_model": {
+      "provider": "openrouter",
+      "model": "~deepseek/deepseek-flash-latest",
+      "enable_thinking": true,
+      "effort": "high"
+    },
+    "favorite_models": [],
+    "model_parameters": []
+  },
+  "proxy": "",
+  "edit_predictions": {
+    "mode": "subtle"
+  },
+  "audio": {
+    "experimental.input_audio_device": "alsa:hw:CARD=2,DEV=0"
+  },
+  "git": {
+    "inline_blame": {
+      "show_commit_summary": true
+    },
+    "auto_fetch": {
+      "enabled": true
+    },
+    "date_format": "locale"
+  },
+  "terminal": {
+    "dock": "right",
+    "copy_on_select": true
+  },
+  "project_panel": {
+    "button": true,
+    "dock": "left",
+    "git_status_indicator": true
+  },
+  "focus_follows_mouse": {
+    "enabled": true
+  },
+  "tabs": {
+    "show_diagnostics": "off",
+    "file_icons": false,
+    "git_status": true
+  },
+  "tab_bar": {
+    "show_tab_bar_buttons": false,
+    "show_nav_history_buttons": false,
+    "show": true
+  },
+  "title_bar": {
+    "open_menus_on_hover": false,
+    "show_menus": false,
+    "show_user_picture": false,
+    "show_user_menu": true,
+    "show_sign_in": false,
+    "show_onboarding_banner": false,
+    "show": "never"
+  },
+  "status_bar": {
+    "show_active_file": true,
+    "cursor_position_button": false
+  },
+  "file_finder": {
+    "prefill_query_from_selection": true
+  },
+  "use_smartcase_search": true,
+  "search": {
+    "case_sensitive": false
+  },
+  "diagnostics": {
+    "inline": {
+      "enabled": true
+    }
+  },
+  "prettier": {
+    "allowed": true
+  },
+  "colorize_brackets": true,
+  "code_lens": "on",
+  "inlay_hints": {
+    "enabled": true
+  },
+  "format_on_save": "modifications_if_available",
+  "indent_guides": {
+    "background_coloring": "disabled",
+    "coloring": "indent_aware"
+  },
+  "soft_wrap": "prefer_line",
+  "vim": {
+    "show_edit_predictions_in_normal_mode": false,
+    "use_smartcase_find": true
+  },
+  "toolbar": {
+    "breadcrumbs": false,
+    "quick_actions": false,
+    "selections_menu": false,
+    "agent_review": false,
+    "code_actions": false
+  },
+  "minimap": {
+    "show": "always"
+  },
+  "auto_signature_help": true,
+  "which_key": {
+    "enabled": true
+  },
+  "autosave": "on_focus_change",
+  "cursor_animation": {
+    "enabled": true
+  },
+  "markdown_preview": {
+    "open_markdown_files_in_preview": true,
+    "font_family": "JetBrainsMono Nerd Font"
+  },
+  "ui_font_family": "JetBrainsMono Nerd Font",
+  "buffer_font_family": "JetBrainsMono Nerd Font",
+  "redact_private_values": false,
+  "when_closing_with_no_tabs": "close_window",
+  "icon_theme": "Gruvbox Material Icon Theme",
+  "session": {
+    "trust_all_worktrees": true
+  },
+  "vim_mode": true,
+  "agent_servers": {
+    "claude-acp": {
+      "type": "registry"
+    }
+  },
+  "ui_font_size": 16,
+  "buffer_font_size": 15,
+  "theme": {
+    "mode": "system",
+    "light": "Gruvbox Light",
+    "dark": "Noctalia Gruvbox",
+  },
+}
