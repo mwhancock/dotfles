@@ -1,0 +1,77 @@
+id = "mark/openrouter-ollama"
+name = "OpenRouter + Ollama"
+version = "0.1.0"
+plugin_api = 43
+author = "mark"
+license = "MIT"
+icon = "coin"
+description = "OpenRouter credit balance in the bar, with a panel for usage and the resident local Ollama model."
+tags = ["bar", "panel", "service", "ai", "indicator"]
+dependencies = []
+
+# The API key is deliberately NOT a setting: the service reads it at runtime from
+# ~/.pi/agent/auth.json (.openrouter.key), falling back to $OPENROUTER_API_KEY.
+
+[[setting]]
+key = "refresh_interval_sec"
+type = "int"
+label_key = "settings.refresh_interval.label"
+description_key = "settings.refresh_interval.description"
+default = 60
+min = 15
+max = 3600
+
+[[setting]]
+key = "low_balance_usd"
+type = "double"
+label_key = "settings.low_balance.label"
+description_key = "settings.low_balance.description"
+default = 5.0
+min = 0.0
+max = 10000.0
+step = 0.5
+
+[[setting]]
+key = "color_ok"
+type = "color"
+label_key = "settings.color_ok.label"
+description_key = "settings.color_ok.description"
+default = "#b8bb26"
+
+[[setting]]
+key = "color_warn"
+type = "color"
+label_key = "settings.color_warn.label"
+description_key = "settings.color_warn.description"
+default = "#fabd2f"
+
+[[setting]]
+key = "color_low"
+type = "color"
+label_key = "settings.color_low.label"
+description_key = "settings.color_low.description"
+default = "#fb4934"
+
+[[setting]]
+key = "color_ollama"
+type = "color"
+label_key = "settings.color_ollama.label"
+description_key = "settings.color_ollama.description"
+default = "#8ec07c"
+
+[[widget]]
+id = "bar"
+entry = "bar.luau"
+
+[[panel]]
+id = "panel"
+entry = "panel.luau"
+width = 360
+height = 300
+placement = "attached"
+position = "auto"
+open_near_click = true
+
+[[service]]
+id = "poller"
+entry = "service.luau"

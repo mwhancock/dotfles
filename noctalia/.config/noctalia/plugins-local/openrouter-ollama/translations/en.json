@@ -1,0 +1,57 @@
+{
+  "settings": {
+    "refresh_interval": {
+      "label": "Refresh interval (seconds)",
+      "description": "How often to poll OpenRouter and Ollama."
+    },
+    "color_ok": {
+      "label": "Balance colour (healthy)",
+      "description": "Shown when the balance is above twice the low-balance threshold."
+    },
+    "color_warn": {
+      "label": "Balance colour (getting low)",
+      "description": "Shown at or below twice the threshold."
+    },
+    "color_low": {
+      "label": "Balance colour (low)",
+      "description": "Shown at or below the low-balance threshold."
+    },
+    "color_ollama": {
+      "label": "Ollama colour",
+      "description": "Loaded-model dot in the bar, and the Ollama card accent."
+    },
+    "low_balance": {
+      "label": "Low balance threshold (USD)",
+      "description": "The bar turns red at or below this remaining balance, and amber below twice this."
+    }
+  },
+  "bar": {
+    "empty": "—",
+    "title": "OpenRouter",
+    "tooltip": "OpenRouter — {remaining} left of {total}",
+    "tooltip_ollama": "Ollama: {model} ({size})",
+    "tooltip_error": "OpenRouter — {text}"
+  },
+  "panel": {
+    "title": "OpenRouter + Ollama",
+    "refresh": "Refresh",
+    "waiting": "Waiting for first update…",
+    "openrouter": "OpenRouter credits",
+    "total": "Total credits",
+    "used": "Used",
+    "remaining": "Remaining",
+    "ollama": "Ollama",
+    "ollama_idle": "Running, no model loaded",
+    "ollama_offline": "Not running",
+    "gpu": "{vram} in VRAM",
+    "updated": "Updated {time}"
+  },
+  "status": {
+    "loading": "Loading…",
+    "no_key": "No key in ~/.pi/agent/auth.json or $OPENROUTER_API_KEY",
+    "network": "Network error",
+    "http_error": "HTTP {status}",
+    "bad_json": "Unexpected response",
+    "refused": "Request refused (offline mode?)"
+  }
+}
